@@ -22,7 +22,7 @@ for env_path in [Path(".env"), Path.home() / ".marketing-bot" / ".env"]:
 else:
     load_dotenv()  # fall back to environment variables
 
-REPO = os.getenv("GITHUB_REPO", "tianzhicdev/alittlebitofmoney")
+REPO = os.getenv("GITHUB_REPO", "tianzhicdev/aiforhire")
 TOKEN = os.getenv("GITHUB_TOKEN")
 
 

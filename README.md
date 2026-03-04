@@ -1,235 +1,162 @@
-# alittlebitofmoney-bot
+# 402ai-bot
 
-Semi-automated marketing bot for [alittlebitofmoney.com](https://alittlebitofmoney.com). Posts to Bluesky, X/Twitter, and Nostr, and intelligently searches for relevant conversations to join.
+All bots for [402ai.net](https://402ai.net). Marketing, community engagement, and marketplace activity.
 
-**Please update me when there are feature changes.**
+## Bots
 
-## Features
+### 1. Marketing Bot (human-in-the-loop)
 
-- **Multi-Platform Broadcasting**: Post announcements to Bluesky, X/Twitter, and Nostr simultaneously
-- **GitHub Integration**: Monitor repository commits for announcement-worthy changes
-- **Intelligent Search & Reply**: Find relevant conversations on Bluesky and reply when genuinely helpful
-- **State Management**: Track posting history, reply limits, and processed commits
-- **Human-in-the-Loop**: All posts and replies require user approval before publishing
-- **Rate Limiting**: 6-hour minimum between broadcasts, max 10 replies per day
+Multi-platform broadcasting and GitHub commit monitoring. Claude Code acts as the brain — drafts posts, evaluates commits, finds conversations — user approves before anything publishes.
 
-## Architecture
+| Script | What it does |
+|--------|-------------|
+| `bluesky_post.py` | Post to Bluesky |
+| `bluesky_reply.py` | Reply to a Bluesky post |
+| `bluesky_search.py` | Search Bluesky for relevant conversations |
+| `x_post.py` | Post to X/Twitter |
+| `x_reply.py` | Reply to an X/Twitter tweet |
+| `x_search.py` | Search X/Twitter |
+| `nostr_post.py` | Post to Nostr relays |
+| `telegram_post.py` | Post to @402ai Telegram channel |
+| `github_check.py` | Check GitHub commits for announcement-worthy changes |
+| `state_manager.py` | Track posting history, reply limits, processed commits |
+| `batch_post.sh` | Blast a promo post in 16 languages across all platforms |
 
-- **State Persistence**: `state.json` tracks bot activity and enforces rate limits
-- **Credential Management**: `.env` file for API keys (supports both local and `~/.marketing-bot/`)
-- **Claude Code Skill**: Integrates as a Claude Code skill for AI-assisted marketing
+**Deploy:** Local only (runs via Claude Code skill `marketing-bot`). No server needed.
+**Trigger:** Say "run marketing" in Claude Code. See `SKILL.md` for full skill definition.
+**State:** `state.json` (6h broadcast cooldown, max 10 replies/day)
 
-## Quick Start
+### 2. Auto Reply Bot (autonomous)
 
-### 1. Install Dependencies
+`auto_reply_bot.py` — Searches Bluesky + Nostr for relevant conversations, generates tailored replies via OpenRouter LLM, and posts them autonomously.
+
+- 5 replies/day cap per platform, 2 per run
+- Rotates through search queries (Bitcoin Lightning, AI API access, micropayments, etc.)
+- Skips posts that are jokes, rants, or already have many replies
+- Logs to `auto_reply_bot.log`
+
+**Deploy: macmini** via cron every 4-6 hours. Currently **not deployed** (macmini offline).
+**Needs:** `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `NOSTR_PRIVATE_KEY`, `OPEN_ROUTER_API` in `.env`
+
+```
+# Cron on macmini (to set up when online)
+0 */5 * * * cd ~/402ai-bot && ./venv/bin/python3 auto_reply_bot.py >> auto_reply_bot.log 2>&1
+```
+
+### 3. Telegram Bot (long-running)
+
+`telegram_bot.py` — Interactive Telegram bot for @ai_for_hire_bot.
+
+Commands: `/start`, `/catalog` (live API pricing), `/try` (curl example), `/tasks` (open marketplace tasks), `/status` (health check). Runs a drip campaign for new users (Day 1 tutorial, Day 3 advanced).
+
+**Deploy: macmini** as a long-running process or systemd service. Currently **not deployed** (macmini offline).
+**Needs:** `TELEGRAM_BOT_TOKEN` in `.env`. Hits `https://402ai.net` API for live data.
+
+```
+# On macmini (to set up when online)
+cd ~/402ai-bot && ./venv/bin/python3 telegram_bot.py
+```
+
+### 4. Marketplace Bot (autonomous)
+
+`marketplace_bot.py` — Generates realistic marketplace activity to solve the cold-start problem. Operates 10 bot personas (buyers, workers, hybrids) that create tasks, submit quotes, negotiate, deliver, and confirm — full lifecycle simulation using real sats.
+
+- Runs every 4h via cron with up to 1h random jitter
+- Night skip (02:00-07:00 UTC), weekend dampening
+- Max 3 actions per run with 60-600s delays between actions
+- Personas funded through Phoenixd test wallet (port 9741)
+- Templates in `bot_templates.json` (20 task types, 10 personas)
+- `seed_marketplace.py` for one-time initial seeding
+
+**Deploy: captain (beta)** via cron. Needs Phoenixd test wallet on localhost.
+Prod and beta share the same Supabase DB, so postings appear on both domains.
+
+```
+# Active cron on captain
+0 */4 * * * sleep $((RANDOM % 3600)) && cd /home/abm/402ai-bot && ./venv/bin/python3 marketplace_bot.py >> marketplace_bot.log 2>&1
+```
+
+## Deployment Map
+
+| Bot | Type | Deploy to | Status |
+|-----|------|-----------|--------|
+| Marketing Bot | Human-in-the-loop | Local (Claude Code) | Active |
+| Auto Reply Bot | Cron (4-6h) | macmini | Not deployed |
+| Telegram Bot | Long-running daemon | macmini | Not deployed |
+| Marketplace Bot | Cron (4h + jitter) | captain (beta) | Active |
+
+**Why captain for marketplace bot?** Needs Phoenixd test wallet (localhost:9741). Prod (lion) stays clean for real traffic. Both share the same Supabase DB.
+
+**Why macmini for social bots?** Auto reply and Telegram bots only need internet access and API keys — no Phoenix wallet, no co-location with the app. Keeps bot traffic off production servers.
+
+## Setup
+
+### Local (marketing bot only)
 
 ```bash
-pip install atproto tweepy pynostr python-dotenv requests --break-system-packages
+pip install atproto tweepy pynostr python-dotenv requests
 ```
 
-### 2. Configure Credentials
-
-Create `.env` in the repo root or `~/.marketing-bot/.env`:
+### Server (captain)
 
 ```bash
-# Bluesky
-BLUESKY_HANDLE=your.handle.bsky.social
-BLUESKY_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx
-
-# X/Twitter
-X_API_KEY=your_api_key
-X_API_SECRET=your_api_secret
-X_ACCESS_TOKEN=your_access_token
-X_ACCESS_TOKEN_SECRET=your_access_token_secret
-
-# Nostr
-NOSTR_PRIVATE_KEY=your_hex_private_key
-NOSTR_RELAYS=wss://relay1.com,wss://relay2.com
-
-# GitHub
-GITHUB_REPO=owner/repo
+cd /home/abm/402ai-bot
+python3 -m venv venv
+./venv/bin/pip install -r requirements.txt
 ```
 
-### 3. Run Marketing Cycle
+### Credentials
 
-In Claude Code:
-```
-run marketing
-```
+All bots read from `.env` in the project root (also checks `~/.marketing-bot/.env` as fallback).
 
-Or manually:
 ```bash
-python state_manager.py read
-python github_check.py
-python bluesky_post.py "Your announcement here"
-python x_post.py "Your announcement here"
-python nostr_post.py "Your announcement here"
-python bluesky_search.py "search query"
-python bluesky_reply.py "at://post/uri" "Your reply"
-```
+# Social platforms
+BLUESKY_HANDLE=...
+BLUESKY_APP_PASSWORD=...
+X_API_KEY=...
+X_API_SECRET=...
+X_API_ACCESS_TOKEN=...
+X_API_ACCESS_TOKEN_SECRET=...
+X_API_BEAR=...
+NOSTR_PRIVATE_KEY=...
+TELEGRAM_BOT_TOKEN=...
+OPEN_ROUTER_API=...          # For auto_reply_bot LLM calls
 
-## Marketing Cycle Phases
-
-### Phase 1: Check State
-- Load `state.json` to verify rate limits
-- Check last broadcast time (6-hour minimum gap)
-- Check daily reply count (max 10/day)
-- Get last processed commit SHA
-
-### Phase 2: Evaluate Commits
-Monitor GitHub for announcement-worthy changes:
-
-**Worth Announcing**:
-- New features or endpoint support
-- New models added
-- Significant documentation improvements
-- Pricing changes
-- Major performance/reliability improvements
-
-**NOT Worth Announcing**:
-- Bug fixes, typo fixes, refactors
-- CI/CD changes, dependency updates
-- Internal reorganization
-- README formatting
-
-### Phase 3: Compose & Broadcast
-If there's something worth announcing:
-
-1. Compose platform-specific posts following guidelines
-2. Show drafts to user for approval
-3. Post to all platforms
-4. Record broadcast in state
-
-**Post Guidelines**:
-- Sound like a developer, NOT a marketer
-- Include concrete details (model name, endpoint, curl snippet)
-- Max 2 relevant hashtags
-- No emojis except ⚡ for Lightning
-- Always end with: https://alittlebitofmoney.com
-- **Bluesky**: max 300 characters
-- **X/Twitter**: max 280 characters
-- **Nostr**: max 500 characters (more detailed)
-
-### Phase 4: Search & Reply (Bluesky)
-Find conversations where mentioning the service is genuinely helpful:
-
-**Search Queries** (rotate 3-4 per cycle):
-- "OpenAI API no account"
-- "pay per request AI"
-- "Lightning Network API"
-- "API key annoying"
-- "AI API micropayments"
-- "L402 protocol"
-- "Bitcoin AI payment"
-- "sats API"
-
-**Reply Criteria** (ALL must be true):
-1. Post is <24 hours old
-2. Haven't already replied (checked in state)
-3. Person has a real question/problem we solve
-4. Reply is genuinely helpful even without product mention
-5. Mention feels natural, not forced
-
-**Do NOT Reply if**:
-- Post is joke/meme/rant
-- Promoting competing product
-- Only tangential relation
-- Connection feels stretched
-- Already has 10+ replies
-
-**Safety Limits**: Max 3 replies per cycle, max 10 per day
-
-### Phase 5: Summary
-Report to user:
-- Commits checked
-- Broadcast status (posted/skipped + reason)
-- Search results and replies
-- Next suggested run time
-
-## Scripts Reference
-
-| Script | Purpose | Usage |
-|--------|---------|-------|
-| `state_manager.py read` | Load current state | Returns JSON state |
-| `state_manager.py record_broadcast "text"` | Record a broadcast | Updates state file |
-| `state_manager.py record_reply "uri"` | Record a reply | Updates state file |
-| `state_manager.py update_sha "sha"` | Update last commit SHA | Updates state file |
-| `github_check.py` | Get recent commits | Returns JSON list of commits |
-| `bluesky_post.py "text"` | Post to Bluesky | Returns post URI |
-| `bluesky_search.py "query"` | Search Bluesky posts | Returns JSON results |
-| `bluesky_reply.py "uri" "text"` | Reply to a Bluesky post | Returns reply URI |
-| `x_post.py "text"` | Post to X/Twitter | Returns tweet ID |
-| `nostr_post.py "text"` | Post to Nostr relays | Returns event ID |
-
-## State File Schema
-
-`state.json` structure:
-```json
-{
-  "last_broadcast_time": "2026-02-24T12:00:00+00:00",
-  "last_commit_sha": "abc123...",
-  "last_bluesky_search_time": "2026-02-24T14:30:00+00:00",
-  "replied_to_posts": ["at://...", "at://..."],
-  "replies_today": 5,
-  "replies_today_date": "2026-02-24",
-  "post_history": [
-    {
-      "time": "2026-02-24T12:00:00+00:00",
-      "type": "broadcast",
-      "content_preview": "Added support for..."
-    }
-  ]
-}
+# Marketplace bot (captain only)
+BASE_URL=https://402ai.net
+PHOENIX_TEST_URL=http://localhost:9741
+PHOENIX_TEST_PASSWORD=...
 ```
 
 ## Project Structure
 
 ```
 .
-├── bluesky_post.py       # Post to Bluesky
-├── bluesky_reply.py      # Reply on Bluesky
-├── bluesky_search.py     # Search Bluesky posts
-├── x_post.py             # Post to X/Twitter
-├── nostr_post.py         # Post to Nostr relays
-├── github_check.py       # Check GitHub commits
-├── state_manager.py      # State persistence
-├── state.json            # Bot state (auto-created)
-├── SKILL.md              # Claude Code skill definition
+├── README.md                 # This file
+├── SKILL.md                  # Claude Code skill definition (marketing bot)
+├── requirements.txt          # Server-side Python deps
+├── .env                      # Credentials (gitignored)
+├── state.json                # Marketing bot state (auto-created)
+│
+├── bluesky_post.py           # Marketing: post to Bluesky
+├── bluesky_reply.py          # Marketing: reply on Bluesky
+├── bluesky_search.py         # Marketing: search Bluesky
+├── x_post.py                 # Marketing: post to X/Twitter
+├── x_reply.py                # Marketing: reply on X/Twitter
+├── x_search.py               # Marketing: search X/Twitter
+├── nostr_post.py             # Marketing: post to Nostr
+├── telegram_post.py          # Marketing: post to Telegram channel
+├── github_check.py           # Marketing: check GitHub commits
+├── state_manager.py          # Marketing: state persistence
+├── batch_post.sh             # Marketing: 16-language blast
+│
+├── auto_reply_bot.py         # Auto Reply: autonomous Bluesky + Nostr replies
+├── telegram_bot.py           # Telegram: interactive bot daemon
+│
+├── marketplace_bot.py        # Marketplace: fake activity generator
+├── bot_templates.json        # Marketplace: task/persona/quote templates
+├── seed_marketplace.py       # Marketplace: one-time DB seeding
+│
 └── references/
-    └── product_doc.md    # Product info for composing posts
+    └── product_doc.md        # Product info for composing posts
 ```
-
-## Usage with Claude Code
-
-This bot is designed as a Claude Code skill. When active:
-
-1. Say "run marketing" or "marketing cycle"
-2. Claude reads state, checks commits, searches conversations
-3. Claude makes judgment calls on what's worth posting
-4. Claude drafts posts and replies
-5. You approve before anything publishes
-6. Claude updates state automatically
-
-## Human-in-the-Loop Philosophy
-
-This is NOT a fully automated bot. Every post and reply requires user approval. The AI (Claude) does the thinking and drafting, but YOU have final say. This ensures:
-- High-quality, authentic communication
-- No spam or off-brand messaging
-- Compliance with platform terms of service
-- Genuine helpfulness in replies
-
-## Credential Setup
-
-See platform documentation for obtaining credentials:
-- **Bluesky**: Settings → App Passwords
-- **X/Twitter**: [developer.twitter.com](https://developer.twitter.com)
-- **Nostr**: Use a client to generate keypair
-- **GitHub**: Personal access token or read-only public access
-
-## License
-
-See LICENSE file.
-
-## Contributing
-
-See WORKLOG.md for recent changes and development history.

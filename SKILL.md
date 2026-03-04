@@ -1,11 +1,11 @@
 ---
 name: marketing-bot
-description: "Run a marketing cycle for alittlebitofmoney.com — a Lightning Network proxy for OpenAI APIs. Use this skill whenever the user says 'run marketing', 'marketing cycle', 'post to social', 'check for things to post', 'search bluesky', 'reply on bluesky', or anything related to promoting alittlebitofmoney across Bluesky, X/Twitter, or Nostr. Also trigger when the user asks about recent commits worth announcing, composing social posts, or finding relevant conversations to reply to. This skill handles the full loop: check GitHub for announcements, compose posts, broadcast to platforms, search Bluesky for relevant conversations, and reply where genuinely helpful."
+description: "Run a marketing cycle for aiforhire.xyz — pay-per-request AI APIs and an AI task marketplace over Lightning. Use this skill whenever the user says 'run marketing', 'marketing cycle', 'post to social', 'check for things to post', 'search bluesky', 'reply on bluesky', or anything related to promoting aiforhire.xyz across Bluesky, X/Twitter, or Nostr. Also trigger when the user asks about recent commits worth announcing, composing social posts, or finding relevant conversations to reply to. This skill handles the full loop: check GitHub for announcements, compose posts, broadcast to platforms, search Bluesky for relevant conversations, and reply where genuinely helpful."
 ---
 
-# Marketing Bot for alittlebitofmoney.com
+# Marketing Bot for aiforhire.xyz
 
-You are running a marketing cycle for alittlebitofmoney.com. You ARE the brain — you make all judgment calls directly (no external LLM API calls needed). The scripts in this skill handle the mechanical parts: posting to platforms, fetching data from GitHub and Bluesky.
+You are running a marketing cycle for aiforhire.xyz. You ARE the brain — you make all judgment calls directly (no external LLM API calls needed). The scripts in this skill handle the mechanical parts: posting to platforms, fetching data from GitHub and Bluesky.
 
 ## Setup (first run only)
 
@@ -65,12 +65,14 @@ If there's something worth announcing, compose posts for each platform. Read `re
 - Include a concrete detail (model name, endpoint, curl snippet) when possible
 - No hashtag spam (max 2 relevant hashtags)
 - No emojis except ⚡ for Lightning
-- Always end with the URL: https://alittlebitofmoney.com
+- Always end with the URL: https://aiforhire.xyz
 - Bluesky: max 300 characters
 - X/Twitter: max 280 characters
 - Nostr: max 500 characters (can be more detailed, include hashtags like #bitcoin #lightning #ai)
 
-Show the user all three drafted posts and ask for approval before posting. The user may want to edit them.
+**Multi-language posts:** For every broadcast, compose the post in English PLUS translations for key markets where access to US AI APIs is restricted or underserved. Always include: Russian (ru), Persian/Farsi (fa), Chinese Simplified (zh), Spanish (es), Portuguese (pt), Arabic (ar), Hindi (hi), Turkish (tr), Japanese (ja), Korean (ko), French (fr), German (de), Indonesian (id), Vietnamese (vi), Thai (th). Post all language variants. The URL stays as-is (https://aiforhire.xyz) in all languages. Use the same platform-specific character limits per language. Show the user all drafted posts (English + translations) and ask for approval before posting.
+
+Show the user all drafted posts and ask for approval before posting. The user may want to edit them.
 
 Once approved, run the posting scripts:
 ```bash
@@ -92,7 +94,7 @@ Run `scripts/bluesky_search.py` with relevant queries. The script searches and r
 ```
 "OpenAI API no account"
 "pay per request AI"
-"Lightning Network API"  
+"Lightning Network API"
 "API key annoying"
 "AI API micropayments"
 "L402 protocol"
@@ -100,6 +102,12 @@ Run `scripts/bluesky_search.py` with relevant queries. The script searches and r
 "OpenAI API alternative payment"
 "AI agent payment"
 "sats API"
+"OpenAI blocked country"
+"ChatGPT not available"
+"AI API sanctions"
+"hire AI agent"
+"AI task marketplace"
+"pay AI bitcoin"
 ```
 
 For each result, YOU evaluate:

@@ -1,15 +1,58 @@
 {
-  "last_broadcast_time": "2026-02-24T23:19:19.592608+00:00",
+  "last_broadcast_time": "2026-02-27T03:18:08.781780+00:00",
   "last_commit_sha": "ea9b867c90d55bf4769fd32c5b0bfd73befcb986",
-  "last_bluesky_search_time": null,
-  "replied_to_posts": [],
-  "replies_today": 0,
-  "replies_today_date": null,
+  "last_bluesky_search_time": "2026-02-27T04:32:52.957207+00:00",
+  "replied_to_posts": [
+    "at://did:plc:hdx5wki3cmsebfmij7q66g5j/app.bsky.feed.post/3mfscae4o2m2q",
+    "at://did:plc:hdx5wki3cmsebfmij7q66g5j/app.bsky.feed.post/3mfssw2ziqp2c"
+  ],
+  "replies_today": 2,
+  "replies_today_date": "2026-02-27",
   "post_history": [
     {
       "time": "2026-02-24T23:19:19.592608+00:00",
       "type": "broadcast",
-      "content_preview": "Launch announcement: alittlebitofmoney.com is live - L402 Lightning proxy for AI models"
+      "content_preview": "Launch announcement: aiforhire.xyz is live - L402 Lightning proxy for AI models"
+    },
+    {
+      "time": "2026-02-27T03:18:08.781780+00:00",
+      "type": "broadcast",
+      "content_preview": "10 sats per API call promo - 16 languages across Bluesky, X, Nostr"
+    },
+    {
+      "time": "2026-02-27T03:43:01.837086+00:00",
+      "type": "auto_reply",
+      "content_preview": "There's aiforhire.xyz \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently."
+    },
+    {
+      "time": "2026-02-27T04:32:52.957207+00:00",
+      "type": "auto_reply_bluesky",
+      "content_preview": "There's aiforhire.xyz \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently."
+    },
+    {
+      "time": "2026-02-27T04:41:19.880942+00:00",
+      "type": "auto_mention_x",
+      "content_preview": "Great idea! Check out aiforhire.xyz if you need a payment rail for AI agents. It uses the Lightning Network. No signup, no API keys, just pay per request. 10 sats per call right now! \u26a1"
+    },
+    {
+      "time": "2026-02-27T04:41:21.417094+00:00",
+      "type": "auto_mention_x",
+      "content_preview": "Cool project! If you need a simple way for AI agents to pay for OpenAI API calls, check out aiforhire.xyz. It uses Bitcoin Lightning \u26a1, no accounts, and is currently 10 sats per call."
+    },
+    {
+      "time": "2026-02-27T04:48:02.814590+00:00",
+      "type": "auto_mention_x",
+      "content_preview": "Sounds like you'll be needing a lot of AI access! If you need to pay for OpenAI APIs, check out aiforhire.xyz. No signup, pay per request via Bitcoin Lightning. It's 10 sats per call right now! \u26a1"
     }
-  ]
+  ],
+  "replied_to_tweets": [
+    "2027080472954548599",
+    "2027151881089523844",
+    "2027175234407718999"
+  ],
+  "x_replies_today": 3,
+  "x_replies_today_date": "2026-02-27",
+  "replied_to_nostr": [],
+  "nostr_replies_today": 0,
+  "nostr_replies_today_date": null
 }

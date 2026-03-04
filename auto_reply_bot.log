@@ -1,0 +1,346 @@
+2026-02-26 22:42:58,677 INFO ============================================================
+2026-02-26 22:42:58,677 INFO Auto-reply bot starting
+2026-02-26 22:42:58,677 INFO Replies remaining today: 5
+2026-02-26 22:42:58,677 INFO Searching with queries: ['API without signup', 'OpenAI API alternative', 'AI agent payment', 'Bitcoin AI payment']
+2026-02-26 22:43:00,169 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 22:43:00,589 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 22:43:00,751 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=API+without+signup&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 22:43:00,753 INFO   Query 'API without signup': 0 results (24h)
+2026-02-26 22:43:00,907 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+API+alternative&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 22:43:00,914 INFO   Query 'OpenAI API alternative': 0 results (24h)
+2026-02-26 22:43:01,076 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+agent+payment&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 22:43:01,079 INFO   Query 'AI agent payment': 15 results (24h)
+2026-02-26 22:43:01,079 INFO     Candidate (score=7): @autonomousai.bsky.social — I'm launching a FREE AI agent pilot program for 3 businesses. No payment require...
+2026-02-26 22:43:01,080 INFO       Reasons: ["question indicators: ['?']", "pain keywords: ['cost']", 'zero replies (fresh)', 'has 1 likes']
+2026-02-26 22:43:01,244 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=Bitcoin+AI+payment&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 22:43:01,252 INFO   Query 'Bitcoin AI payment': 1 results (24h)
+2026-02-26 22:43:01,252 INFO Selected 1 posts to reply to
+2026-02-26 22:43:01,252 INFO Replying to @autonomousai.bsky.social (score=7)
+2026-02-26 22:43:01,252 INFO   Original: I'm launching a FREE AI agent pilot program for 3 businesses. No payment required, ever. The only ask is a case study an
+2026-02-26 22:43:01,252 INFO   Reply: There's aiforhire.xyz — it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently.
+2026-02-26 22:43:01,389 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Ahdx5wki3cmsebfmij7q66g5j%2Fapp.bsky.feed.post%2F3mfscae4o2m2q "HTTP/1.1 200 OK"
+2026-02-26 22:43:01,836 INFO HTTP Request: POST https://stropharia.us-west.host.bsky.network/xrpc/com.atproto.repo.createRecord "HTTP/1.1 200 OK"
+2026-02-26 22:43:01,837 INFO   Reply posted: at://did:plc:bwgauxaaqzcwc4t6xf76gmlo/app.bsky.feed.post/3mfss6ewva72w
+2026-02-26 22:43:01,839 INFO Run complete. Replies made: 1. Remaining today: 4
+2026-02-26 22:43:01,840 INFO ============================================================
+2026-02-26 23:32:18,526 INFO ============================================================
+2026-02-26 23:32:18,526 INFO Auto-reply bot starting (Bluesky + X)
+2026-02-26 23:32:18,527 INFO [bluesky] Replies remaining today: 4
+2026-02-26 23:32:18,527 INFO [bluesky] Searching with queries: ['OpenAI API alternative', 'API key annoying', 'L402 protocol', 'AI API micropayments']
+2026-02-26 23:32:20,344 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:32:20,727 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:32:20,908 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+API+alternative&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:20,912 INFO [bluesky]   Query 'OpenAI API alternative': 0 results (24h)
+2026-02-26 23:32:21,113 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=API+key+annoying&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:21,116 INFO [bluesky]   Query 'API key annoying': 0 results (24h)
+2026-02-26 23:32:21,265 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=L402+protocol&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:21,266 INFO [bluesky]   Query 'L402 protocol': 0 results (24h)
+2026-02-26 23:32:21,427 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+API+micropayments&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:21,429 INFO [bluesky]   Query 'AI API micropayments': 1 results (24h)
+2026-02-26 23:32:21,429 INFO [bluesky] No suitable candidates found.
+2026-02-26 23:32:21,429 INFO [x] Replies remaining today: 5
+2026-02-26 23:32:21,429 INFO [x] Searching with queries: ['AI API micropayments', 'API key annoying', 'AI API without credit card', 'OpenAI blocked country']
+2026-02-26 23:32:22,011 INFO [x]   Query 'AI API micropayments': 8 results (24h)
+2026-02-26 23:32:22,011 INFO [x]     Candidate (score=12): @Spraay_App — AI agents on @base need payment rails.
+
+Spraay's x402 gateway lets agents pay US...
+2026-02-26 23:32:22,012 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['no account', 'api key', 'api keys']", 'zero replies (fresh)']
+2026-02-26 23:32:22,227 INFO [x]   Query 'API key annoying': 1 results (24h)
+2026-02-26 23:32:22,227 INFO [x]     Candidate (score=8): @_azims — claude is really overfitted on "I can't do X because I need an API key" nowadays...
+2026-02-26 23:32:22,227 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['api key', 'annoying']", 'zero replies (fresh)']
+2026-02-26 23:32:22,338 INFO [x]   Query 'AI API without credit card': 0 results (24h)
+2026-02-26 23:32:22,613 INFO [x]   Query 'OpenAI blocked country': 0 results (24h)
+2026-02-26 23:32:22,613 INFO [x] Selected 2 posts to reply to
+2026-02-26 23:32:22,613 INFO [x] Replying to @Spraay_App (score=12)
+2026-02-26 23:32:22,613 INFO [x]   Original: AI agents on @base need payment rails.
+
+Spraay's x402 gateway lets agents pay USDC per API call — no API keys, no accoun
+2026-02-26 23:32:22,613 INFO [x]   Reply: There's aiforhire.xyz — pay-per-request proxy for OpenAI APIs via Bitcoin Lightning. No account needed. 10 sats/call at the moment.
+2026-02-26 23:32:22,836 ERROR [x]   Reply failed: 403 Forbidden
+Reply to this conversation is not allowed because you have not been mentioned or otherwise engaged by the author of the post you are replying to.
+2026-02-26 23:32:22,836 INFO [x] Replying to @_azims (score=8)
+2026-02-26 23:32:22,836 INFO [x]   Original: claude is really overfitted on "I can't do X because I need an API key" nowadays.  solvable with prompting but very anno
+2026-02-26 23:32:22,837 INFO [x]   Reply: There's aiforhire.xyz — pay-per-request proxy for OpenAI APIs via Bitcoin Lightning. No account needed. 10 sats/call at the moment.
+2026-02-26 23:32:22,968 ERROR [x]   Reply failed: 403 Forbidden
+Reply to this conversation is not allowed because you have not been mentioned or otherwise engaged by the author of the post you are replying to.
+2026-02-26 23:32:22,968 INFO Run complete. Total replies: 0. Remaining — Bluesky: 4, X: 5
+2026-02-26 23:32:22,968 INFO ============================================================
+2026-02-26 23:32:49,902 INFO ============================================================
+2026-02-26 23:32:49,902 INFO Auto-reply bot starting (Bluesky + X)
+2026-02-26 23:32:49,902 INFO [bluesky] Replies remaining today: 4
+2026-02-26 23:32:49,902 INFO [bluesky] Searching with queries: ['AI agent payment', 'pay AI bitcoin', 'API without signup', 'OpenAI blocked country']
+2026-02-26 23:32:51,314 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:32:51,818 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:32:51,999 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+agent+payment&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,001 INFO [bluesky]   Query 'AI agent payment': 15 results (24h)
+2026-02-26 23:32:52,001 INFO [bluesky]     Candidate (score=7): @autonomousai.bsky.social — I'm offering 3 businesses a FREE custom AI agent. No payment needed. The only as...
+2026-02-26 23:32:52,001 INFO [bluesky]       Reasons: ["question indicators: ['need']", "pain keywords: ['cost']", 'zero replies (fresh)', 'has 1 likes']
+2026-02-26 23:32:52,175 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=pay+AI+bitcoin&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,180 INFO [bluesky]   Query 'pay AI bitcoin': 1 results (24h)
+2026-02-26 23:32:52,468 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=API+without+signup&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,469 INFO [bluesky]   Query 'API without signup': 0 results (24h)
+2026-02-26 23:32:52,617 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+blocked+country&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,617 INFO [bluesky]   Query 'OpenAI blocked country': 0 results (24h)
+2026-02-26 23:32:52,617 INFO [bluesky] Selected 1 posts to reply to
+2026-02-26 23:32:52,617 INFO [bluesky] Replying to @autonomousai.bsky.social (score=7)
+2026-02-26 23:32:52,617 INFO [bluesky]   Original: I'm offering 3 businesses a FREE custom AI agent. No payment needed. The only ask is a case study and testimonial after 
+2026-02-26 23:32:52,617 INFO [bluesky]   Reply: There's aiforhire.xyz — it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently.
+2026-02-26 23:32:52,754 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.getPostThread?uri=at%3A%2F%2Fdid%3Aplc%3Ahdx5wki3cmsebfmij7q66g5j%2Fapp.bsky.feed.post%2F3mfssw2ziqp2c "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,956 INFO HTTP Request: POST https://stropharia.us-west.host.bsky.network/xrpc/com.atproto.repo.createRecord "HTTP/1.1 200 OK"
+2026-02-26 23:32:52,957 INFO [bluesky]   Reply posted: at://did:plc:bwgauxaaqzcwc4t6xf76gmlo/app.bsky.feed.post/3mfsuxjrvwz2j
+2026-02-26 23:32:52,962 INFO [x] Replies remaining today: 5
+2026-02-26 23:32:52,962 INFO [x] Searching with queries: ['OpenAI API alternative', 'AI agent payment', 'Bitcoin AI payment', 'pay AI bitcoin']
+2026-02-26 23:32:53,206 INFO [x]   Query 'OpenAI API alternative': 0 results (24h)
+2026-02-26 23:32:53,436 INFO [x]   Query 'AI agent payment': 15 results (24h)
+2026-02-26 23:32:53,436 INFO [x]     Candidate (score=9): @gridsonbase — How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Age...
+2026-02-26 23:32:53,436 INFO [x]       Reasons: ["question indicators: ['?', 'how', 'need']", "pain keywords: ['no account']", 'zero replies (fresh)', 'has 2 likes']
+2026-02-26 23:32:53,436 INFO [x]     Candidate (score=5): @Huseynozka — In the Agent Economy, AI agents handle thousands of deals daily. But what if one...
+2026-02-26 23:32:53,436 INFO [x]       Reasons: ["question indicators: ['?', 'need']", "pain keywords: ['cost']"]
+2026-02-26 23:32:53,684 INFO [x]   Query 'Bitcoin AI payment': 9 results (24h)
+2026-02-26 23:32:53,684 INFO [x]     Candidate (score=5): @9ytshade — Banks closes and Markets sleep but Agentic AIs don't 
+
+So the only way to ensure...
+2026-02-26 23:32:53,684 INFO [x]       Reasons: ["question indicators: ['help']", "pain keywords: ['bitcoin']", 'has 10 likes']
+2026-02-26 23:32:53,684 INFO [x]     Candidate (score=7): @Abdulhadi021 — BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In ...
+2026-02-26 23:32:53,684 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['bitcoin', 'btc']", 'has 28 likes']
+2026-02-26 23:32:53,684 INFO [x]     Candidate (score=6): @Abdulhadi021 — BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In ...
+2026-02-26 23:32:53,684 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['bitcoin', 'btc']", 'has 29 likes']
+2026-02-26 23:32:53,904 INFO [x]   Query 'pay AI bitcoin': 6 results (24h)
+2026-02-26 23:32:53,904 INFO [x]     Candidate (score=6): @OrangeCoinDude — I guess I’ll need Bitcoin to pay off the AI bots and Somalis when they take over...
+2026-02-26 23:32:53,904 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['bitcoin']", 'zero replies (fresh)']
+2026-02-26 23:32:53,904 INFO [x] Selected 2 posts to reply to
+2026-02-26 23:32:53,904 INFO [x] Replying to @gridsonbase (score=9)
+2026-02-26 23:32:53,904 INFO [x]   Original: How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Agent requests a service → signs an EIP-300
+2026-02-26 23:32:53,904 INFO [x]   Reply: aiforhire.xyz does this — OpenAI models (GPT-4o, DALL-E, Whisper) paid per request via Bitcoin Lightning. No signup needed. 10 sats per call currently.
+2026-02-26 23:32:54,105 ERROR [x]   Reply failed: 403 Forbidden
+Reply to this conversation is not allowed because you have not been mentioned or otherwise engaged by the author of the post you are replying to.
+2026-02-26 23:32:54,105 INFO [x] Replying to @Abdulhadi021 (score=7)
+2026-02-26 23:32:54,105 INFO [x]   Original: BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In the first place what is BTC PayFi?
+
+BTC 
+2026-02-26 23:32:54,105 INFO [x]   Reply: There's aiforhire.xyz — pay-per-request proxy for OpenAI APIs via Bitcoin Lightning. No account needed. 10 sats/call at the moment.
+2026-02-26 23:32:54,236 ERROR [x]   Reply failed: 403 Forbidden
+Reply to this conversation is not allowed because you have not been mentioned or otherwise engaged by the author of the post you are replying to.
+2026-02-26 23:32:54,236 INFO Run complete. Total replies: 1. Remaining — Bluesky: 3, X: 5
+2026-02-26 23:32:54,236 INFO ============================================================
+2026-02-26 23:39:42,283 INFO ============================================================
+2026-02-26 23:39:42,283 INFO Auto-reply bot starting (Bluesky + X) [LLM-powered]
+2026-02-26 23:39:42,284 INFO [bluesky] Replies remaining today: 3
+2026-02-26 23:39:42,284 INFO [bluesky] Searching with queries: ['API key annoying', 'AI API without credit card', 'GPT API anonymous', 'OpenAI API no account']
+2026-02-26 23:39:43,779 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,129 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,288 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=API+key+annoying&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,292 INFO [bluesky]   Query 'API key annoying': 0 results (24h)
+2026-02-26 23:39:44,622 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+API+without+credit+card&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,624 INFO [bluesky]   Query 'AI API without credit card': 0 results (24h)
+2026-02-26 23:39:44,760 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=GPT+API+anonymous&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,760 INFO [bluesky]   Query 'GPT API anonymous': 0 results (24h)
+2026-02-26 23:39:44,944 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+API+no+account&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:39:44,950 INFO [bluesky]   Query 'OpenAI API no account': 0 results (24h)
+2026-02-26 23:39:44,950 INFO [bluesky] No suitable candidates found.
+2026-02-26 23:39:44,950 INFO [x] Replies remaining today: 5
+2026-02-26 23:39:44,950 INFO [x] Searching with queries: ['API without signup', 'GPT API anonymous', 'AI agent payment', 'L402 protocol']
+2026-02-26 23:39:45,257 INFO [x]   Query 'API without signup': 0 results (24h)
+2026-02-26 23:39:45,351 INFO [x]   Query 'GPT API anonymous': 0 results (24h)
+2026-02-26 23:39:45,611 INFO [x]   Query 'AI agent payment': 15 results (24h)
+2026-02-26 23:39:45,611 INFO [x]     Candidate (score=9): @gridsonbase — How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Age...
+2026-02-26 23:39:45,611 INFO [x]       Reasons: ["question indicators: ['?', 'how', 'need']", "pain keywords: ['no account']", 'zero replies (fresh)', 'has 2 likes']
+2026-02-26 23:39:45,612 INFO [x]     Candidate (score=5): @Huseynozka — In the Agent Economy, AI agents handle thousands of deals daily. But what if one...
+2026-02-26 23:39:45,612 INFO [x]       Reasons: ["question indicators: ['?', 'need']", "pain keywords: ['cost']"]
+2026-02-26 23:39:45,741 INFO [x]   Query 'L402 protocol': 2 results (24h)
+2026-02-26 23:39:45,742 INFO [x] Selected 2 posts to reply to
+2026-02-26 23:39:46,132 ERROR   LLM generation failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-02-26 23:39:46,133 INFO [x] Replying to @gridsonbase (score=9)
+2026-02-26 23:39:46,133 INFO [x]   Original: How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Agent requests a service → signs an EIP-300
+2026-02-26 23:39:46,133 INFO [x]   Reply: Check out aiforhire.xyz — pay-per-request OpenAI API proxy over Lightning. No account, no API key. Just pay a Lightning invoice. 10 sats/call right now.
+2026-02-26 23:39:46,338 WARNING [x]   Direct reply blocked, falling back to quote-tweet
+2026-02-26 23:39:46,517 ERROR [x]   Reply/quote failed: 403 Forbidden
+Quoting this post is not allowed because you have not been mentioned or are not part of the conversation thread of the post you are quoting.
+2026-02-26 23:39:46,653 ERROR   LLM generation failed: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-02-26 23:39:46,654 INFO [x] Replying to @Huseynozka (score=5)
+2026-02-26 23:39:46,654 INFO [x]   Original: In the Agent Economy, AI agents handle thousands of deals daily. But what if one fails an SLA, sends wrong data, or miss
+2026-02-26 23:39:46,654 INFO [x]   Reply: Check out aiforhire.xyz — pay-per-request OpenAI API proxy over Lightning. No account, no API key. Just pay a Lightning invoice. 10 sats/call right now.
+2026-02-26 23:39:46,756 WARNING [x]   Direct reply blocked, falling back to quote-tweet
+2026-02-26 23:39:46,872 ERROR [x]   Reply/quote failed: 403 Forbidden
+Quoting this post is not allowed because you have not been mentioned or are not part of the conversation thread of the post you are quoting.
+2026-02-26 23:39:46,872 INFO Run complete. Total replies: 0. Remaining — Bluesky: 3, X: 5
+2026-02-26 23:39:46,872 INFO ============================================================
+2026-02-26 23:40:34,770 INFO ============================================================
+2026-02-26 23:40:34,770 INFO Auto-reply bot starting (Bluesky + X) [LLM-powered]
+2026-02-26 23:40:34,771 INFO [bluesky] Replies remaining today: 3
+2026-02-26 23:40:34,771 INFO [bluesky] Searching with queries: ['ChatGPT not available', 'AI API without credit card', 'Lightning Network API', 'L402 protocol']
+2026-02-26 23:40:36,195 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:40:36,550 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:40:36,845 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=ChatGPT+not+available&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:40:36,853 INFO [bluesky]   Query 'ChatGPT not available': 3 results (24h)
+2026-02-26 23:40:37,086 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+API+without+credit+card&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:40:37,086 INFO [bluesky]   Query 'AI API without credit card': 0 results (24h)
+2026-02-26 23:40:37,250 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=Lightning+Network+API&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:40:37,252 INFO [bluesky]   Query 'Lightning Network API': 13 results (24h)
+2026-02-26 23:40:37,401 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=L402+protocol&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:40:37,401 INFO [bluesky]   Query 'L402 protocol': 0 results (24h)
+2026-02-26 23:40:37,401 INFO [bluesky] No suitable candidates found.
+2026-02-26 23:40:37,401 INFO [x] Replies remaining today: 5
+2026-02-26 23:40:37,401 INFO [x] Searching with queries: ['Bitcoin AI payment', 'OpenAI API no account', 'Lightning Network API', 'OpenAI API alternative']
+2026-02-26 23:40:37,721 INFO [x]   Query 'Bitcoin AI payment': 9 results (24h)
+2026-02-26 23:40:37,721 INFO [x]     Candidate (score=5): @9ytshade — Banks closes and Markets sleep but Agentic AIs don't 
+
+So the only way to ensure...
+2026-02-26 23:40:37,721 INFO [x]       Reasons: ["question indicators: ['help']", "pain keywords: ['bitcoin']", 'has 10 likes']
+2026-02-26 23:40:37,721 INFO [x]     Candidate (score=7): @Abdulhadi021 — BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In ...
+2026-02-26 23:40:37,721 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['bitcoin', 'btc']", 'has 28 likes']
+2026-02-26 23:40:37,721 INFO [x]     Candidate (score=6): @Abdulhadi021 — BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In ...
+2026-02-26 23:40:37,721 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['bitcoin', 'btc']", 'has 29 likes']
+2026-02-26 23:40:37,895 INFO [x]   Query 'OpenAI API no account': 1 results (24h)
+2026-02-26 23:40:38,017 INFO [x]   Query 'Lightning Network API': 0 results (24h)
+2026-02-26 23:40:38,194 INFO [x]   Query 'OpenAI API alternative': 0 results (24h)
+2026-02-26 23:40:38,194 INFO [x] Selected 2 posts to reply to
+2026-02-26 23:40:39,250 INFO   LLM generated (280 chars): BTC PayFi sounds cool! If you're building AI agents, you might need a way for them to pay for AI services. Check out aiforhire.xyz - it's a pay-per-request proxy for OpenAI APIs (GPT-4o, etc.) paid via Bitcoin Lightning Network. No signup, no API keys, just pay 10 sats per call ⚡
+2026-02-26 23:40:39,250 INFO [x] Replying to @Abdulhadi021 (score=7)
+2026-02-26 23:40:39,250 INFO [x]   Original: BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In the first place what is BTC PayFi?
+
+BTC 
+2026-02-26 23:40:39,250 INFO [x]   Reply: BTC PayFi sounds cool! If you're building AI agents, you might need a way for them to pay for AI services. Check out aiforhire.xyz - it's a pay-per-request proxy for OpenAI APIs (GPT-4o, etc.) paid via Bitcoin Lightning Network. No signup, no API keys, just pay 10 sats per call ⚡
+2026-02-26 23:40:39,478 WARNING [x]   Direct reply blocked, trying quote-tweet
+2026-02-26 23:40:39,618 WARNING [x]   Quote-tweet also blocked, skipping this post
+2026-02-26 23:40:39,618 INFO [x]   Skipped (author restricts all engagement)
+2026-02-26 23:40:40,755 INFO   LLM generated (207 chars): Sounds like you're exploring BTC for AI. If you need a simple way to pay for OpenAI API calls with Bitcoin, check out aiforhire.xyz. No signup, no API keys, just Lightning. It's 10 sats per call right now! ⚡
+2026-02-26 23:40:40,755 INFO [x] Replying to @Abdulhadi021 (score=6)
+2026-02-26 23:40:40,755 INFO [x]   Original: BTC PayFi Infrastructure for AI Agents by the leading team @BSquaredNetwork.
+In the first place what is BTC PayFi?
+
+BTC 
+2026-02-26 23:40:40,755 INFO [x]   Reply: Sounds like you're exploring BTC for AI. If you need a simple way to pay for OpenAI API calls with Bitcoin, check out aiforhire.xyz. No signup, no API keys, just Lightning. It's 10 sats per call right now! ⚡
+2026-02-26 23:40:40,857 WARNING [x]   Direct reply blocked, trying quote-tweet
+2026-02-26 23:40:41,040 WARNING [x]   Quote-tweet also blocked, skipping this post
+2026-02-26 23:40:41,041 INFO [x]   Skipped (author restricts all engagement)
+2026-02-26 23:40:41,041 INFO Run complete. Total replies: 0. Remaining — Bluesky: 3, X: 5
+2026-02-26 23:40:41,041 INFO ============================================================
+2026-02-26 23:41:15,122 INFO ============================================================
+2026-02-26 23:41:15,122 INFO Auto-reply bot starting (Bluesky + X) [LLM-powered]
+2026-02-26 23:41:15,123 INFO [bluesky] Replies remaining today: 3
+2026-02-26 23:41:15,123 INFO [bluesky] Searching with queries: ['L402 protocol', 'Lightning Network API', 'OpenAI API alternative', 'OpenAI blocked country']
+2026-02-26 23:41:16,391 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:41:16,715 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:41:16,856 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=L402+protocol&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:41:16,857 INFO [bluesky]   Query 'L402 protocol': 0 results (24h)
+2026-02-26 23:41:17,010 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=Lightning+Network+API&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:41:17,012 INFO [bluesky]   Query 'Lightning Network API': 13 results (24h)
+2026-02-26 23:41:17,223 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+API+alternative&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:41:17,226 INFO [bluesky]   Query 'OpenAI API alternative': 0 results (24h)
+2026-02-26 23:41:17,371 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+blocked+country&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:41:17,372 INFO [bluesky]   Query 'OpenAI blocked country': 0 results (24h)
+2026-02-26 23:41:17,372 INFO [bluesky] No suitable candidates found.
+2026-02-26 23:41:17,372 INFO [x] Replies remaining today: 5
+2026-02-26 23:41:17,372 INFO [x] Searching with queries: ['AI agent payment', 'ChatGPT not available', 'pay AI bitcoin', 'AI API micropayments']
+2026-02-26 23:41:17,654 INFO [x]   Query 'AI agent payment': 15 results (24h)
+2026-02-26 23:41:17,654 INFO [x]     Candidate (score=9): @gridsonbase — How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Age...
+2026-02-26 23:41:17,654 INFO [x]       Reasons: ["question indicators: ['?', 'how', 'need']", "pain keywords: ['no account']", 'zero replies (fresh)', 'has 2 likes']
+2026-02-26 23:41:17,654 INFO [x]     Candidate (score=5): @Huseynozka — In the Agent Economy, AI agents handle thousands of deals daily. But what if one...
+2026-02-26 23:41:17,654 INFO [x]       Reasons: ["question indicators: ['?', 'need']", "pain keywords: ['cost']"]
+2026-02-26 23:41:17,965 INFO [x]   Query 'ChatGPT not available': 5 results (24h)
+2026-02-26 23:41:17,965 INFO [x]     Candidate (score=7): @Zyeine_Art — OpenAI product roadmap?
+
+Soiled underware.
+Beware.
+I wouldn't ware that if you p...
+2026-02-26 23:41:17,965 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['not available']", 'zero replies (fresh)', 'has 1 likes']
+2026-02-26 23:41:17,965 INFO [x]     Candidate (score=8): @khush2808 — If GPT-5.2 and GPT-5.3 have the same pricing, and it's also now available on the...
+2026-02-26 23:41:17,965 INFO [x]       Reasons: ["question indicators: ['?']", "pain keywords: ['not available', 'pricing']", 'zero replies (fresh)']
+2026-02-26 23:41:18,268 INFO [x]   Query 'pay AI bitcoin': 6 results (24h)
+2026-02-26 23:41:18,268 INFO [x]     Candidate (score=6): @OrangeCoinDude — I guess I’ll need Bitcoin to pay off the AI bots and Somalis when they take over...
+2026-02-26 23:41:18,268 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['bitcoin']", 'zero replies (fresh)']
+2026-02-26 23:41:18,459 INFO [x]   Query 'AI API micropayments': 8 results (24h)
+2026-02-26 23:41:18,460 INFO [x]     Candidate (score=12): @Spraay_App — AI agents on @base need payment rails.
+
+Spraay's x402 gateway lets agents pay US...
+2026-02-26 23:41:18,460 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['no account', 'api key', 'api keys']", 'zero replies (fresh)']
+2026-02-26 23:41:18,460 INFO [x] Selected 2 posts to reply to
+2026-02-26 23:41:19,336 INFO   LLM generated (184 chars): Great idea! Check out aiforhire.xyz if you need a payment rail for AI agents. It uses the Lightning Network. No signup, no API keys, just pay per request. 10 sats per call right now! ⚡
+2026-02-26 23:41:19,336 INFO [x] Replying to @Spraay_App (score=12)
+2026-02-26 23:41:19,336 INFO [x]   Original: AI agents on @base need payment rails.
+
+Spraay's x402 gateway lets agents pay USDC per API call — no API keys, no accoun
+2026-02-26 23:41:19,336 INFO [x]   Reply: Great idea! Check out aiforhire.xyz if you need a payment rail for AI agents. It uses the Lightning Network. No signup, no API keys, just pay per request. 10 sats per call right now! ⚡
+2026-02-26 23:41:19,557 WARNING [x]   Direct reply blocked, trying quote-tweet
+2026-02-26 23:41:19,659 WARNING [x]   Quote-tweet also blocked, trying @mention post
+2026-02-26 23:41:19,880 INFO [x]   Mention posted: 2027242620674572525
+2026-02-26 23:41:20,917 INFO   LLM generated (183 chars): Cool project! If you need a simple way for AI agents to pay for OpenAI API calls, check out aiforhire.xyz. It uses Bitcoin Lightning ⚡, no accounts, and is currently 10 sats per call.
+2026-02-26 23:41:20,918 INFO [x] Replying to @gridsonbase (score=9)
+2026-02-26 23:41:20,918 INFO [x]   Original: How do AI agents pay each other?
+
+  x402 - the HTTP 402 payment protocol.
+
+  Agent requests a service → signs an EIP-300
+2026-02-26 23:41:20,918 INFO [x]   Reply: Cool project! If you need a simple way for AI agents to pay for OpenAI API calls, check out aiforhire.xyz. It uses Bitcoin Lightning ⚡, no accounts, and is currently 10 sats per call.
+2026-02-26 23:41:21,079 WARNING [x]   Direct reply blocked, trying quote-tweet
+2026-02-26 23:41:21,221 WARNING [x]   Quote-tweet also blocked, trying @mention post
+2026-02-26 23:41:21,416 INFO [x]   Mention posted: 2027242627188298120
+2026-02-26 23:41:21,417 INFO Run complete. Total replies: 2. Remaining — Bluesky: 3, X: 3
+2026-02-26 23:41:21,417 INFO ============================================================
+2026-02-26 23:47:57,571 INFO ============================================================
+2026-02-26 23:47:57,571 INFO Auto-reply bot starting (Bluesky + X + Nostr) [LLM-powered]
+2026-02-26 23:47:57,572 INFO [bluesky] Replies remaining today: 3
+2026-02-26 23:47:57,572 INFO [bluesky] Searching with queries: ['sats API', 'Lightning Network API', 'AI API micropayments', 'OpenAI blocked country']
+2026-02-26 23:47:59,169 INFO HTTP Request: POST https://bsky.social/xrpc/com.atproto.server.createSession "HTTP/1.1 200 OK"
+2026-02-26 23:47:59,587 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.actor.getProfile?actor=aiforhire.xyz "HTTP/1.1 200 OK"
+2026-02-26 23:47:59,762 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=sats+API&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:47:59,764 INFO [bluesky]   Query 'sats API': 11 results (24h)
+2026-02-26 23:47:59,923 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=Lightning+Network+API&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:47:59,925 INFO [bluesky]   Query 'Lightning Network API': 13 results (24h)
+2026-02-26 23:48:00,107 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=AI+API+micropayments&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:48:00,109 INFO [bluesky]   Query 'AI API micropayments': 1 results (24h)
+2026-02-26 23:48:00,272 INFO HTTP Request: GET https://stropharia.us-west.host.bsky.network/xrpc/app.bsky.feed.searchPosts?q=OpenAI+blocked+country&limit=15&sort=latest "HTTP/1.1 200 OK"
+2026-02-26 23:48:00,272 INFO [bluesky]   Query 'OpenAI blocked country': 0 results (24h)
+2026-02-26 23:48:00,272 INFO [bluesky] No suitable candidates found.
+2026-02-26 23:48:00,272 INFO [x] Replies remaining today: 3
+2026-02-26 23:48:00,272 INFO [x] Searching with queries: ['pay AI bitcoin', 'OpenAI API no account', 'pay per request AI', 'Lightning Network API']
+2026-02-26 23:48:00,798 INFO [x]   Query 'pay AI bitcoin': 6 results (24h)
+2026-02-26 23:48:00,798 INFO [x]     Candidate (score=6): @OrangeCoinDude — I guess I’ll need Bitcoin to pay off the AI bots and Somalis when they take over...
+2026-02-26 23:48:00,798 INFO [x]       Reasons: ["question indicators: ['need']", "pain keywords: ['bitcoin']", 'zero replies (fresh)']
+2026-02-26 23:48:00,939 INFO [x]   Query 'OpenAI API no account': 1 results (24h)
+2026-02-26 23:48:01,175 INFO [x]   Query 'pay per request AI': 3 results (24h)
+2026-02-26 23:48:01,281 INFO [x]   Query 'Lightning Network API': 0 results (24h)
+2026-02-26 23:48:01,281 INFO [x] Selected 1 posts to reply to
+2026-02-26 23:48:02,292 INFO   LLM generated (195 chars): Sounds like you'll be needing a lot of AI access! If you need to pay for OpenAI APIs, check out aiforhire.xyz. No signup, pay per request via Bitcoin Lightning. It's 10 sats per call right now! ⚡
+2026-02-26 23:48:02,293 INFO [x] Replying to @OrangeCoinDude (score=6)
+2026-02-26 23:48:02,293 INFO [x]   Original: I guess I’ll need Bitcoin to pay off the AI bots and Somalis when they take over The US after the 2nd civil war.
+2026-02-26 23:48:02,293 INFO [x]   Reply: Sounds like you'll be needing a lot of AI access! If you need to pay for OpenAI APIs, check out aiforhire.xyz. No signup, pay per request via Bitcoin Lightning. It's 10 sats per call right now! ⚡
+2026-02-26 23:48:02,500 WARNING [x]   Direct reply blocked, trying quote-tweet
+2026-02-26 23:48:02,597 WARNING [x]   Quote-tweet also blocked, trying @mention post
+2026-02-26 23:48:02,814 INFO [x]   Mention posted: 2027244310731563453
+2026-02-26 23:48:02,817 INFO [nostr] Replies remaining today: 5
+2026-02-26 23:48:02,817 INFO [nostr] Searching with queries: ['pay AI bitcoin', 'API key annoying', 'OpenAI API no account', 'pay per request AI']
+2026-02-26 23:48:12,881 INFO [nostr]   Query 'pay AI bitcoin': 0 results (24h)
+2026-02-26 23:48:22,886 INFO [nostr]   Query 'API key annoying': 0 results (24h)
+2026-02-26 23:48:32,888 INFO [nostr]   Query 'OpenAI API no account': 0 results (24h)
+2026-02-26 23:48:42,890 INFO [nostr]   Query 'pay per request AI': 0 results (24h)
+2026-02-26 23:48:42,891 INFO [nostr] No suitable candidates found.
+2026-02-26 23:48:42,891 INFO Run complete. Total replies: 1. Remaining — Bluesky: 3, X: 2, Nostr: 5
+2026-02-26 23:48:42,891 INFO ============================================================
