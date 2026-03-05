@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Autonomous Bluesky + Nostr reply bot for aiforhire.xyz.
+Autonomous Bluesky + Nostr reply bot for 402ai.net.
 Searches for relevant posts, generates tailored replies via OpenRouter LLM,
 and posts them.
 
@@ -61,7 +61,7 @@ OPENROUTER_API_KEY = os.getenv("OPEN_ROUTER_API")
 OPENROUTER_MODEL = "google/gemini-2.0-flash-lite-001"  # cheap & fast
 
 # Service description for LLM context
-SERVICE_DESCRIPTION = """aiforhire.xyz is a pay-per-request proxy for OpenAI APIs (GPT-4o, DALL-E, Whisper, embeddings, TTS) paid via Bitcoin Lightning Network.
+SERVICE_DESCRIPTION = """402ai.net is a pay-per-request proxy for OpenAI APIs (GPT-4o, DALL-E, Whisper, embeddings, TTS) paid via Bitcoin Lightning Network.
 
 Key facts:
 - No account signup needed
@@ -72,7 +72,7 @@ Key facts:
 - Works great for developers in countries where OpenAI accounts are restricted
 - AI agents can pay programmatically without human-managed credentials
 - Privacy-preserving: no identity tied to API calls
-- URL: https://aiforhire.xyz"""
+- URL: https://402ai.net"""
 
 # Search queries
 SEARCH_QUERIES = [
@@ -127,15 +127,15 @@ SKIP_INDICATORS = [
 
 # Fallback templates (used when LLM fails)
 FALLBACK_TEMPLATES_300 = [
-    "You might want to check out aiforhire.xyz \u2014 it's a pay-per-request proxy for OpenAI APIs over Lightning. No account or API key needed, just pay a Lightning invoice per call. Currently 10 sats/call.",
-    "There's aiforhire.xyz \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently.",
-    "aiforhire.xyz does exactly this \u2014 OpenAI API access paid per request over Lightning. No signup or API key required. It's 10 sats per call right now.",
+    "You might want to check out 402ai.net \u2014 it's a pay-per-request proxy for OpenAI APIs over Lightning. No account or API key needed, just pay a Lightning invoice per call. Currently 10 sats/call.",
+    "There's 402ai.net \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. Running a 10 sats/call promo currently.",
+    "402ai.net does exactly this \u2014 OpenAI API access paid per request over Lightning. No signup or API key required. It's 10 sats per call right now.",
 ]
 
 FALLBACK_TEMPLATES_500 = [
-    "You might want to check out aiforhire.xyz \u2014 it's a pay-per-request proxy for OpenAI APIs (GPT-4o, DALL-E, Whisper, embeddings, TTS) over the Lightning Network. No account signup, no API key management, no credit card. Just pay a Lightning invoice per call. Currently running a 10 sats/call promo. Works great for developers and AI agents that need permissionless API access.",
-    "There's aiforhire.xyz \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. GPT-4o, DALL-E, Whisper all available. Running a 10 sats per call promo right now. Perfect if you need private, permissionless access to AI APIs.",
-    "Worth checking out aiforhire.xyz \u2014 pay-per-request OpenAI API access over Lightning Network. No account needed, no API key, no credit card. Just send your request, pay the Lightning invoice, and get your response. Currently 10 sats per call. Great for developers in regions where OpenAI accounts are restricted.",
+    "You might want to check out 402ai.net \u2014 it's a pay-per-request proxy for OpenAI APIs (GPT-4o, DALL-E, Whisper, embeddings, TTS) over the Lightning Network. No account signup, no API key management, no credit card. Just pay a Lightning invoice per call. Currently running a 10 sats/call promo. Works great for developers and AI agents that need permissionless API access.",
+    "There's 402ai.net \u2014 it proxies OpenAI APIs and you pay per request via Bitcoin Lightning. No signup, no credit card, no API key management. GPT-4o, DALL-E, Whisper all available. Running a 10 sats per call promo right now. Perfect if you need private, permissionless access to AI APIs.",
+    "Worth checking out 402ai.net \u2014 pay-per-request OpenAI API access over Lightning Network. No account needed, no API key, no credit card. Just send your request, pay the Lightning invoice, and get your response. Currently 10 sats per call. Great for developers in regions where OpenAI accounts are restricted.",
 ]
 
 # ---------------------------------------------------------------------------
@@ -162,18 +162,18 @@ def generate_reply(post_text, author_handle, platform, max_chars):
         log.warning("No OPEN_ROUTER_API key set, using fallback template")
         return None
 
-    system_prompt = f"""You are a helpful developer who built aiforhire.xyz. You're replying to a social media post where someone has a problem or question that your service can help with.
+    system_prompt = f"""You are a helpful developer who built 402ai.net. You're replying to a social media post where someone has a problem or question that your service can help with.
 
 {SERVICE_DESCRIPTION}
 
 Rules:
 - Write a natural, helpful reply that directly addresses what the person said
-- Connect their specific problem to how aiforhire.xyz solves it
+- Connect their specific problem to how 402ai.net solves it
 - Sound like a real developer helping out, NOT a marketer or bot
 - Be concise — strict max {max_chars} characters
 - Do NOT use hashtags or emojis (except ⚡ for Lightning is ok)
 - Do NOT start with "Hey" or "Hi" or greetings
-- Always mention the URL aiforhire.xyz
+- Always mention the URL 402ai.net
 - Always mention the 10 sats per call promo
 - Do NOT claim to be the creator or say "I built this" — just recommend it naturally"""
 

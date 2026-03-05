@@ -1,11 +1,11 @@
 ---
 name: marketing-bot
-description: "Run a marketing cycle for aiforhire.xyz — pay-per-request AI APIs and an AI task marketplace over Lightning. Use this skill whenever the user says 'run marketing', 'marketing cycle', 'post to social', 'check for things to post', 'search bluesky', 'reply on bluesky', or anything related to promoting aiforhire.xyz across Bluesky, X/Twitter, or Nostr. Also trigger when the user asks about recent commits worth announcing, composing social posts, or finding relevant conversations to reply to. This skill handles the full loop: check GitHub for announcements, compose posts, broadcast to platforms, search Bluesky for relevant conversations, and reply where genuinely helpful."
+description: "Run a marketing cycle for 402ai.net — pay-per-request AI APIs and an AI task marketplace over Lightning. Use this skill whenever the user says 'run marketing', 'marketing cycle', 'post to social', 'check for things to post', 'search bluesky', 'reply on bluesky', or anything related to promoting 402ai.net across Bluesky, X/Twitter, or Nostr. Also trigger when the user asks about recent commits worth announcing, composing social posts, or finding relevant conversations to reply to. This skill handles the full loop: check GitHub for announcements, compose posts, broadcast to platforms, search Bluesky for relevant conversations, and reply where genuinely helpful."
 ---
 
-# Marketing Bot for aiforhire.xyz
+# Marketing Bot for 402ai.net
 
-You are running a marketing cycle for aiforhire.xyz. You ARE the brain — you make all judgment calls directly (no external LLM API calls needed). The scripts in this skill handle the mechanical parts: posting to platforms, fetching data from GitHub and Bluesky.
+You are running a marketing cycle for 402ai.net. You ARE the brain — you make all judgment calls directly (no external LLM API calls needed). The scripts in this skill handle the mechanical parts: posting to platforms, fetching data from GitHub and Bluesky.
 
 ## Setup (first run only)
 
@@ -65,12 +65,12 @@ If there's something worth announcing, compose posts for each platform. Read `re
 - Include a concrete detail (model name, endpoint, curl snippet) when possible
 - No hashtag spam (max 2 relevant hashtags)
 - No emojis except ⚡ for Lightning
-- Always end with the URL: https://aiforhire.xyz
+- Always end with the URL: https://402ai.net
 - Bluesky: max 300 characters
 - X/Twitter: max 280 characters
 - Nostr: max 500 characters (can be more detailed, include hashtags like #bitcoin #lightning #ai)
 
-**Multi-language posts:** For every broadcast, compose the post in English PLUS translations for key markets where access to US AI APIs is restricted or underserved. Always include: Russian (ru), Persian/Farsi (fa), Chinese Simplified (zh), Spanish (es), Portuguese (pt), Arabic (ar), Hindi (hi), Turkish (tr), Japanese (ja), Korean (ko), French (fr), German (de), Indonesian (id), Vietnamese (vi), Thai (th). Post all language variants. The URL stays as-is (https://aiforhire.xyz) in all languages. Use the same platform-specific character limits per language. Show the user all drafted posts (English + translations) and ask for approval before posting.
+**Multi-language posts:** For every broadcast, compose the post in English PLUS translations for key markets where access to US AI APIs is restricted or underserved. Always include: Russian (ru), Persian/Farsi (fa), Chinese Simplified (zh), Spanish (es), Portuguese (pt), Arabic (ar), Hindi (hi), Turkish (tr), Japanese (ja), Korean (ko), French (fr), German (de), Indonesian (id), Vietnamese (vi), Thai (th). Post all language variants. The URL stays as-is (https://402ai.net) in all languages. Use the same platform-specific character limits per language. Show the user all drafted posts (English + translations) and ask for approval before posting.
 
 Show the user all drafted posts and ask for approval before posting. The user may want to edit them.
 

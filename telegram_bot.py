@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Telegram bot for @ai_for_hire_bot.
+Telegram bot for @my402ai_bot.
 
 Commands:
     /start   — Welcome message with inline keyboard
@@ -44,7 +44,7 @@ else:
     load_dotenv()
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-API_BASE = os.getenv("API_BASE", "https://aiforhire.xyz")
+API_BASE = os.getenv("API_BASE", "https://402ai.net")
 USERS_FILE = Path(__file__).parent / "telegram_users.json"
 
 logging.basicConfig(
@@ -55,6 +55,9 @@ logging.basicConfig(
         logging.StreamHandler(),
     ],
 )
+# Avoid leaking bot token via verbose HTTP client request URLs in logs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 log = logging.getLogger("telegram_bot")
 
 # ---------------------------------------------------------------------------
@@ -188,7 +191,7 @@ TRY_TEXT = """Here's a 3-step curl example you can run right now:
 # Step 1: Request -> 402 + invoice
 HEADERS=$(mktemp)
 STEP1=$(curl -sS -D "$HEADERS" \\
-  -X POST https://aiforhire.xyz/api/v1/openai/v1/chat/completions \\
+  -X POST https://402ai.net/api/v1/openai/v1/chat/completions \\
   -H "Content-Type: application/json" \\
   -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hello bitcoin world"}]}')
 INVOICE=$(echo "$STEP1" | jq -r '.invoice')
@@ -198,7 +201,7 @@ MACAROON=$(grep -i 'WWW-Authenticate:' "$HEADERS" | sed -E 's/.*macaroon="([^"]+
 # (copy the invoice, pay it, get the preimage)
 
 # Step 3: Re-send with L402 auth
-curl -sS -X POST https://aiforhire.xyz/api/v1/openai/v1/chat/completions \\
+curl -sS -X POST https://402ai.net/api/v1/openai/v1/chat/completions \\
   -H "Content-Type: application/json" \\
   -H "Authorization: L402 $MACAROON:$PREIMAGE" \\
   -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hello bitcoin world"}]}'
@@ -317,7 +320,7 @@ async def cmd_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 DRIP_DAY1 = (
     "*Make your first API call in 60 seconds*\n\n"
     "1\\. Open your terminal\n"
-    "2\\. Run: `curl -X POST https://aiforhire.xyz/api/v1/openai/v1/chat/completions "
+    "2\\. Run: `curl -X POST https://402ai.net/api/v1/openai/v1/chat/completions "
     '-H "Content-Type: application/json" '
     "-d '{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hello\"}]}'`\n"
     "3\\. You'll get a 402 response with a Lightning invoice\n"
@@ -337,8 +340,8 @@ DRIP_DAY3 = (
     "\\- Workers bid, you pick the best quote\n"
     "\\- Funds locked in escrow until you confirm delivery\n"
     "\\- Private messaging per quote thread\n\n"
-    f"[Browse open tasks](https://aiforhire.xyz/ai\\-for\\-hire) \\| "
-    f"[Full docs](https://aiforhire.xyz/doc)"
+    f"[Browse open tasks](https://402ai.net/ai\\-for\\-hire) \\| "
+    f"[Full docs](https://402ai.net/doc)"
 )
 
 

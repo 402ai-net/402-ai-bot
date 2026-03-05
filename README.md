@@ -45,7 +45,7 @@ Multi-platform broadcasting and GitHub commit monitoring. Claude Code acts as th
 
 ### 3. Telegram Bot (long-running)
 
-`telegram_bot.py` — Interactive Telegram bot for @ai_for_hire_bot.
+`telegram_bot.py` — Interactive Telegram bot for @my402ai_bot.
 
 Commands: `/start`, `/catalog` (live API pricing), `/try` (curl example), `/tasks` (open marketplace tasks), `/status` (health check). Runs a drip campaign for new users (Day 1 tutorial, Day 3 advanced).
 
